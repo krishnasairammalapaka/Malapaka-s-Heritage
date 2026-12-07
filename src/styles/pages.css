@@ -1,15 +1,15 @@
 .page { min-height: 70vh; padding: calc(var(--nav-h) + 70px) 24px 100px; max-width: 1180px; margin: 0 auto; }
 .page__head { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; margin-bottom: 64px; }
 .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-.pillar { padding: 36px 30px; border-radius: 20px; background: var(--bg-2); border: 1px solid var(--gold-faint); color: var(--gold); transition: border-color 0.4s, transform 0.4s var(--ease); }
-.pillar:hover { border-color: var(--gold); transform: translateY(-6px); }
+.pillar { padding: 36px 30px; border-radius: 20px; background: var(--card); border: 1px solid var(--gold-faint); color: var(--gold-text); transition: border-color 0.4s, transform 0.4s var(--ease); }
+.pillar:hover { border-color: var(--gold); transform: translateY(-6px); box-shadow: 0 14px 34px var(--shadow); }
 .pillar h3 { margin: 18px 0 10px; font-size: 1.6rem; color: var(--text); }
 .pillar p { color: var(--muted); font-size: 0.95rem; }
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: 240px; gap: 18px; }
-.gallery-frame { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-radius: 18px; border: 1px dashed var(--gold-soft); background: var(--bg-2); color: var(--gold); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; transition: border-color 0.4s, background 0.4s; }
+.gallery-frame { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-radius: 18px; border: 1px dashed var(--gold-soft); background: var(--card); color: var(--gold-text); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; transition: border-color 0.4s, background 0.4s; }
 .gallery-frame:hover { border-color: var(--gold); background: var(--bg-3); }
 .gallery-frame.is-tall { grid-row: span 2; }
 .footer { padding: 70px 24px 50px; text-align: center; border-top: 1px solid var(--gold-faint); background: var(--bg); }
-.footer__brand { font-family: var(--serif); font-size: 1.8rem; letter-spacing: 0.3em; color: var(--gold); }
+.footer__brand { font-family: var(--serif); font-size: 1.8rem; letter-spacing: 0.3em; color: var(--gold-text); }
 .footer__text { margin-top: 8px; color: var(--muted); }
-.footer__small { margin-top: 26px; font-size: 0.72rem; letter-spacing: 0.14em; color: #5c5a55; }
+.footer__small { margin-top: 26px; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--muted); }

@@ -1,12 +1,20 @@
+/* Cream / ivory "family friendly" theme. Change colours here and the whole site follows. */
 :root {
-  --bg: #080808;
-  --bg-2: #111111;
-  --bg-3: #181818;
-  --gold: #c6a878;
-  --gold-soft: rgba(198, 168, 120, 0.35);
-  --gold-faint: rgba(198, 168, 120, 0.14);
-  --text: #f5f1e8;
-  --muted: #8f8c85;
+  --bg: #faf6ec;            /* page background (cream) */
+  --bg-2: #f3ecdc;          /* secondary sections, tree canvas */
+  --bg-3: #ece3cf;
+  --card: #fffdf8;          /* cards, modal, inputs */
+  --gold: #b8935a;          /* lines, borders, ornaments */
+  --gold-text: #86642a;     /* gold used for text and buttons (readable on cream) */
+  --gold-soft: rgba(184, 147, 90, 0.42);
+  --gold-faint: rgba(184, 147, 90, 0.22);
+  --text: #2b2118;          /* main text (warm dark brown) */
+  --text-soft: #5b4e3e;     /* paragraphs */
+  --muted: #7d705f;         /* secondary text */
+  --on-gold: #fffdf8;       /* text on gold buttons */
+  --nav-solid: rgba(250, 246, 236, 0.88);
+  --overlay: rgba(43, 33, 24, 0.55);
+  --shadow: rgba(90, 65, 25, 0.16);
   --serif: 'Cormorant Garamond', 'Playfair Display', Georgia, 'Times New Roman', serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
