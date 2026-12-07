@@ -1,0 +1,21 @@
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: calc(var(--nav-h) + 40px) 24px 90px; }
+.hero__bg { position: absolute; inset: 0; pointer-events: none; }
+.hero__glow { position: absolute; border-radius: 50%; filter: blur(110px); }
+.hero__glow--a { width: 620px; height: 620px; left: -120px; top: -140px; background: rgba(198, 168, 120, 0.16); }
+.hero__glow--b { width: 520px; height: 520px; right: -100px; bottom: -120px; background: rgba(198, 168, 120, 0.1); }
+.hero__lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__lines path { fill: none; stroke: var(--gold); stroke-opacity: 0.16; stroke-width: 1.2; stroke-linecap: round; }
+.hero__vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 35%, var(--bg) 92%); }
+.dust { position: absolute; bottom: -10px; border-radius: 50%; background: var(--gold); opacity: 0; animation: rise linear infinite; }
+@keyframes rise { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 0.55; } 100% { transform: translateY(-105vh); opacity: 0; } }
+
+.hero__content { position: relative; z-index: 2; max-width: 980px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.hero__title { font-size: clamp(2.9rem, 9vw, 7rem); line-height: 1.02; font-weight: 600; }
+.hero__line { display: block; }
+.hero__text { max-width: 640px; color: #b9b5aa; font-size: clamp(1rem, 2.1vw, 1.18rem); }
+.hero__stats { list-style: none; margin: 28px 0 0; padding: 26px 0 0; display: flex; gap: clamp(28px, 7vw, 72px); border-top: 1px solid var(--gold-faint); }
+.hero__stats li { display: flex; flex-direction: column; align-items: center; }
+.hero__stats strong { font-family: var(--serif); font-size: 2.2rem; font-weight: 500; color: var(--gold); line-height: 1; }
+.hero__stats span { margin-top: 6px; font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+.hero__scroll { position: absolute; z-index: 2; bottom: 26px; left: 50%; margin-left: -22px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--gold-soft); background: transparent; color: var(--gold); }
+@media (max-width: 560px) { .hero__stats { gap: 22px; } .hero__stats strong { font-size: 1.8rem; } }

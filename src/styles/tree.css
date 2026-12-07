@@ -1,0 +1,81 @@
+.section--tree { padding-top: 110px; padding-left: 0; padding-right: 0; }
+.section--tree .section__head { padding: 0 24px; }
+.tree { max-width: 1560px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 32px); }
+
+/* ---------- toolbar ---------- */
+.tree__toolbar { display: flex; flex-direction: column; align-items: center; gap: 18px; margin-bottom: 26px; }
+.search { width: min(640px, 100%); display: flex; flex-direction: column; gap: 12px; }
+.search__field { display: flex; align-items: center; gap: 12px; padding: 0 20px; height: 56px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--gold-faint); color: var(--gold); transition: border-color 0.3s, box-shadow 0.3s; }
+.search__field:focus-within { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(198, 168, 120, 0.1); }
+.search__field input { flex: 1; min-width: 0; height: 100%; background: transparent; border: 0; outline: 0; color: var(--text); font: inherit; font-size: 1rem; }
+.search__field input::placeholder { color: var(--muted); }
+.search__field input::-webkit-search-cancel-button { display: none; }
+.search__clear { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 0; background: var(--gold-faint); color: var(--text); }
+.search__results { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.search__count { font-size: 0.78rem; letter-spacing: 0.08em; color: var(--muted); margin-right: 4px; }
+.tree__gens { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.tree__gens-label { font-size: 0.7rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.chip--gen { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.tree__hint { font-size: 0.74rem; letter-spacing: 0.08em; color: var(--muted); text-align: center; }
+
+/* ---------- viewport / canvas ---------- */
+.tree__shell { position: relative; }
+.tree__viewport {
+  overflow-x: auto; overflow-y: hidden; border-radius: 24px; border: 1px solid var(--gold-faint);
+  background: radial-gradient(circle at 1px 1px, rgba(198, 168, 120, 0.07) 1px, transparent 0) 0 0 / 32px 32px, var(--bg-2);
+  cursor: grab; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  scrollbar-width: thin; scrollbar-color: var(--gold-soft) transparent;
+}
+.tree__viewport.is-dragging { cursor: grabbing; user-select: none; }
+.tree__viewport.is-dragging .person-card { pointer-events: none; }
+.tree__viewport::-webkit-scrollbar { height: 8px; }
+.tree__viewport::-webkit-scrollbar-thumb { background: var(--gold-soft); border-radius: 8px; }
+.tree__stage { position: relative; margin: 0 auto; }
+.tree__canvas { position: absolute; top: 0; left: 0; transform-origin: top left; }
+.tree__lines { position: absolute; inset: 0; pointer-events: none; overflow: visible; filter: drop-shadow(0 0 4px rgba(198, 168, 120, 0.3)); }
+.tree__lines path { fill: none; stroke: var(--gold); stroke-opacity: 0.62; stroke-width: 1.6; stroke-linecap: round; }
+.tree__lines circle { fill: var(--gold); }
+
+.tree-node { position: absolute; top: 0; left: 0; }
+
+/* ---------- portrait card ---------- */
+.person-card {
+  position: absolute; top: 0; width: var(--card-w); height: var(--card-h);
+  display: flex; flex-direction: column; align-items: center; padding: 22px 12px 16px;
+  background: #0e0e0e; color: var(--text); text-align: center; border-radius: 20px;
+  border: 1px solid rgba(198, 168, 120, 0.24); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  transition: border-color 0.35s, box-shadow 0.35s, opacity 0.35s, filter 0.35s;
+}
+.person-card:hover, .person-card:focus-visible { border-color: var(--gold); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.7), 0 0 34px rgba(198, 168, 120, 0.2); }
+.person-card.is-match { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 0 38px rgba(198, 168, 120, 0.42); }
+.person-card.is-dim { opacity: 0.26; filter: saturate(0.4); }
+.person-card__gen { position: absolute; top: 12px; left: 16px; font-family: var(--serif); font-size: 0.82rem; letter-spacing: 0.12em; color: var(--gold); opacity: 0.8; }
+.person-card__name { flex: 1; display: flex; align-items: center; justify-content: center; margin-top: 10px; font-family: var(--serif); font-size: 1.18rem; line-height: 1.15; font-weight: 600; overflow-wrap: anywhere; }
+.person-card__relation { position: relative; padding-top: 10px; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); opacity: 0.85; white-space: nowrap; }
+.person-card__relation::before { content: ''; position: absolute; top: 0; left: 50%; width: 26px; height: 1px; margin-left: -13px; background: var(--gold-soft); }
+
+/* ---------- avatar ---------- */
+.avatar { display: inline-grid; place-items: center; flex: none; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 35% 30%, #262219, #111); border: 1.5px solid var(--gold); box-shadow: 0 0 0 5px rgba(198, 168, 120, 0.08), 0 8px 22px rgba(0, 0, 0, 0.5); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar__initials { font-family: var(--serif); font-weight: 500; color: var(--gold); letter-spacing: 0.04em; }
+
+/* ---------- couples & toggles ---------- */
+.spouse-line { position: absolute; top: var(--avatar-cy); left: var(--card-w); width: var(--spouse-gap); height: 1px; background: var(--gold); opacity: 0.6; }
+.spouse-ring { position: absolute; top: calc(var(--avatar-cy) - 11px); left: calc(var(--card-w) + var(--spouse-gap) / 2 - 11px); width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--bg); border: 1px solid var(--gold); color: var(--gold); z-index: 2; }
+.spouse-ring svg { fill: currentColor; }
+.tree-toggle { position: absolute; z-index: 3; top: calc(var(--card-h) + 10px); left: 50%; transform: translateX(-50%); min-width: 28px; height: 28px; padding: 0 9px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; border-radius: 999px; border: 1px solid var(--gold); background: var(--bg); color: var(--gold); font-size: 0.72rem; font-weight: 600; transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+.tree-toggle:hover { background: var(--gold); color: var(--bg); box-shadow: 0 0 18px rgba(198, 168, 120, 0.4); }
+
+/* ---------- floating zoom ---------- */
+.tree__floating { position: sticky; bottom: 24px; height: 0; z-index: 6; pointer-events: none; }
+.zoom { position: absolute; right: 18px; bottom: 0; display: flex; align-items: center; gap: 2px; padding: 5px; border-radius: 999px; pointer-events: auto; background: rgba(17, 17, 17, 0.92); border: 1px solid var(--gold-soft); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 12px 34px rgba(0, 0, 0, 0.6); }
+.zoom button { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 0; background: transparent; color: var(--gold); transition: background 0.25s; }
+.zoom button:hover:not(:disabled) { background: var(--gold-faint); }
+.zoom button:disabled { opacity: 0.3; cursor: not-allowed; }
+.zoom__value { min-width: 48px; text-align: center; font-size: 0.78rem; letter-spacing: 0.05em; color: var(--text); }
+
+@media (max-width: 640px) {
+  .section--tree { padding-top: 90px; }
+  .zoom { right: 10px; }
+  .zoom button { width: 44px; height: 44px; }
+}
